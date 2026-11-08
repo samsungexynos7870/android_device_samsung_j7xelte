@@ -73,16 +73,13 @@ void property_override_quad(const std::string& boot_prop, const std::string& pro
 }
 
 void init_dsds() {
-    property_set("ro.vendor.multisim.set_audio_params", "true");
-    property_set("ro.vendor.multisim.simslotcount", "2");
-    property_set("persist.radio.multisim.config", "dsds");
+    SetProperty("ro.vendor.multisim.set_audio_params", "true");
+    property_override_dual("ro.multisim.simslotcount", "ro.vendor.multisim.simslotcount", "2");
+    SetProperty("persist.radio.multisim.config", "dsds");
 }
 
 void vendor_load_properties()
 {
-    // Init a dummy BT MAC address, will be overwritten later
-    property_set("ro.boot.btmacaddr", "00:00:00:00:00:00");
-
     std::string bootloader = GetProperty("ro.bootloader","");
 
     if (bootloader.find("J710FX") == 0) {
@@ -126,6 +123,7 @@ void vendor_load_properties()
     property_override_quad("ro.product.device", "ro.product.odm.device", "ro.product.system.device", "ro.product.vendor.device", "j7xelte");
 
     std::string device = GetProperty("ro.product.device", "");
-    LOG(ERROR) << "Found bootloader id %s setting build properties for %s device\n" << bootloader.c_str() << device.c_str();
+    LOG(ERROR) << "Found bootloader id " << bootloader << " setting build properties for "
+               << device << " device";
 }
 

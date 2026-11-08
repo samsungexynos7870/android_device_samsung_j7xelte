@@ -43,8 +43,7 @@ DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/manifest.xml
 BUILD_BROKEN_VINTF_PRODUCT_COPY_FILES := true
 
 # Init
-TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):libinit_j7xelte
-TARGET_RECOVERY_DEVICE_MODULES := libinit_j7xelte
+$(call soong_config_set,libinit,vendor_init_lib,//$(DEVICE_PATH):libinit_j7xelte)
 
 # Releasetools
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
