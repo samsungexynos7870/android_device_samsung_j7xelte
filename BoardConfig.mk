@@ -71,6 +71,9 @@ WIFI_BAND                        := 802_11_ABG
 WIFI_AVOID_IFACE_RESET_MAC_CHANGE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 
+# Sepolicy
+BOARD_SEPOLICY_DIRS := $(DEVICE_PATH)/sepolicy
+
 # inherit from common
 -include device/samsung/universal7870-common/BoardConfigCommon.mk
 
