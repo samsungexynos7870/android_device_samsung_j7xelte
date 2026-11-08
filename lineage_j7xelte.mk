@@ -29,8 +29,18 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 PRODUCT_DEVICE := j7xelte
 PRODUCT_NAME := lineage_j7xelte
 PRODUCT_BRAND := samsung
-PRODUCT_MODEL := Galaxy J7 2016
+PRODUCT_MODEL := SM-J710F
 PRODUCT_MANUFACTURER := samsung
+
+BUILD_FINGERPRINT := "samsung/j7xeltexx/j7xelte:8.1.0/M1AJQ/J710FXXU6CSG2:user/release-keys"
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    DeviceProduct=j7xeltexx \
+    BuildDesc="j7xeltexx-user 8.1.0 M1AJQ J710FXXU6CSG2 release-keys"
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.build.PDA=J710FXXU6CSG2 \
+    ro.build.fingerprint=samsung/j7xeltexx/j7xelte:8.1.0/M1AJQ/J710FXXU6CSG2:user/release-keys
 
 TARGET_VENDOR := samsung
 

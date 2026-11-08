@@ -27,6 +27,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/audio/mixer_paths_rev03.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths_rev03.xml
 
+# Launch Android API level
+PRODUCT_SHIPPING_API_LEVEL := 24
+
 # Bootanimation
 TARGET_SCREEN_HEIGHT := 1280
 TARGET_SCREEN_WIDTH := 720
@@ -40,13 +43,13 @@ PRODUCT_AAPT_PREBUILT_DPI := xhdpi hdpi
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0-impl.7870 \
     android.hardware.bluetooth@1.0-service \
+    android.hardware.bluetooth.audio-impl \
     libbt-vendor
 
 # NFC
 PRODUCT_PACKAGES += \
     libnfc-nci \
     libnfc_nci_jni \
-    NfcNci \
     Tag \
     com.android.nfc_extras
 
