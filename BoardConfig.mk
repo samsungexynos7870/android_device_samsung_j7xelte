@@ -29,6 +29,13 @@ TARGET_OTA_ASSERT_DEVICE := j7xeltexx,j7xelte,j7xeltekk,j7xeltedx,j7xelteub
 # Bluetooth
 BOARD_HAVE_BLUETOOTH := true
 
+# FM Radio
+TARGET_BOARD_HAS_BRCM_FM := true
+
+SOONG_CONFIG_NAMESPACES += libfmjni
+SOONG_CONFIG_libfmjni += vendor
+SOONG_CONFIG_libfmjni_vendor := brcm
+
 # Kernel
 TARGET_KERNEL_CONFIG := exynos7870-j7xelte_defconfig
 
