@@ -100,6 +100,9 @@ PRODUCT_PACKAGES += \
 # Inherit from common
 $(call inherit-product, device/samsung/universal7870-common/device-common.mk)
 
+# Local touch AIDL
+PRODUCT_PACKAGES += vendor.lineage.touch-service.j7xelte
+
 $(call inherit-product-if-exists, vendor/samsung/j7xelte/j7xelte-vendor.mk)
 
 # Bluetooth bt_vendor.conf
