@@ -334,7 +334,6 @@
     <hal format="aidl">
         <name>vendor.lineage.touch</name>
         <version>1</version>
-        <fqname>IHighTouchPollingRate/default</fqname>
         <fqname>IKeyDisabler/default</fqname>
     </hal>
     <hal format="hidl">
