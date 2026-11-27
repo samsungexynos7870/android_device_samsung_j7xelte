@@ -1,0 +1,10 @@
+//
+// Copyright (C) 2025 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+filegroup {
+    name: "vnd_j7xelte.txt",
+    srcs: ["libbt_vndcfg.txt"],
+}

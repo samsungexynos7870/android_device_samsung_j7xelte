@@ -16,6 +16,10 @@
 
 DEVICE_PATH := device/samsung/j7xelte
 
+# Soong namespaces
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/broadcom/libbt
+
 # Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
@@ -40,6 +44,9 @@ PRODUCT_AAPT_PREF_CONFIG := xhdpi
 PRODUCT_AAPT_PREBUILT_DPI := xhdpi hdpi
 
 # Bluetooth
+$(call soong_config_set,brcm_libbt,custom_bt_config,//$(DEVICE_PATH):vnd_j7xelte.txt)
+$(call soong_config_set,brcm_libbt,bdroid_buildcfg_include_dir,$(DEVICE_PATH)/bluetooth)
+
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0-impl.7870 \
     android.hardware.bluetooth@1.0-service \
