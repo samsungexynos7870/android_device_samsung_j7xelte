@@ -93,3 +93,7 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, device/samsung/universal7870-common/device-common.mk)
 
 $(call inherit-product-if-exists, vendor/samsung/j7xelte/j7xelte-vendor.mk)
+
+# Bluetooth bt_vendor.conf
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/bluetooth/bt_vendor.conf:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth/bt_vendor.conf
